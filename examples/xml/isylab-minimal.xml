@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<IsyLab version="1.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/LarsDrohne/IsyLab/v1.0/schemas/isylab.schema.xsd">
+    <Header>
+        <ExportSoftware>Mate Result Importer 1.0</ExportSoftware>
+        <GenerationTime>2024-10-26T14:32:00Z</GenerationTime>
+    </Header>
+    <Procedures>
+        <Procedure mateId="00001X1">
+            <FinalResult>
+                <OverallEvaluation>pass</OverallEvaluation>
+                <TestSummaries>
+                    <TestSummary name="FlexuralModulus">
+                        <Evaluation>pass</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="WallThickness">
+                        <Evaluation>pass</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="WaterTightness">
+                        <Evaluation>pass</Evaluation>
+                    </TestSummary>
+                </TestSummaries>
+            </FinalResult>
+        </Procedure>
+    </Procedures>
+</IsyLab>

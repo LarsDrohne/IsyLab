@@ -1,0 +1,468 @@
+{
+    "$schema": "https://raw.githubusercontent.com/LarsDrohne/IsyLab/v1.0/schemas/isylab.schema.json",
+    "type": "IsyLab",
+    "version": "1.0",
+    "header": {
+        "exportSoftware": "ExampleLabSoftware Pro V2.5.1",
+        "generationTime": "2024-10-26T14:32:00Z"
+    },
+    "procedures": [
+        {
+            "mateId": "00001X1",
+            "procedureData": {
+                "laboratory": "Test Lab",
+                "client": "Test Company GmbH",
+                "reportNumber": "REP-2024-001"
+            },
+            "specimens": [
+                {
+                    "id": "SPEC-01",
+                    "extractionDate": "2024-05-14",
+                    "extractionTime": "13:30:00Z",
+                    "extractionLocation": {
+                        "type": "Manhole",
+                        "name": "S1"
+                    },
+                    "extractionDistance": {
+                        "value": 12.5,
+                        "unit": "m"
+                    },
+                    "extractionClockPosition": "12:00",
+                    "sampleOrientation": "longitudinal",
+                    "tests": [
+                        {
+                            "id": "TEST-001",
+                            "name": "FlexuralModulus",
+                            "standard": "DIN EN ISO 11296-4",
+                            "testDate": "2024-05-20",
+                            "testTime": "09:15:00Z",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-001",
+                                    "name": "FlexuralModulus",
+                                    "value": 12500.0,
+                                    "unit": "MPa",
+                                    "limit": {
+                                        "operator": "greater_or_equal",
+                                        "value": 10000.0,
+                                        "unit": "MPa"
+                                    },
+                                    "evaluation": "pass",
+                                    "documents": [
+                                        {
+                                            "pathOrUrl": "param_001_details.csv",
+                                            "name": "Raw Data"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "documents": [
+                                {
+                                    "pathOrUrl": "test_001_curve.pdf"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-002",
+                            "name": "FlexuralStrength",
+                            "standard": "DIN EN ISO 11296-4",
+                            "testDate": "2024-05-20",
+                            "testTime": "10:00:00Z",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-002",
+                                    "name": "FlexuralStrength",
+                                    "value": 300.5,
+                                    "unit": "MPa",
+                                    "limit": {
+                                        "operator": "greater_or_equal",
+                                        "value": 250.0,
+                                        "unit": "MPa"
+                                    },
+                                    "evaluation": "pass"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-003",
+                            "name": "WallThickness",
+                            "standard": "DIN EN ISO 11296-4",
+                            "testDate": "2024-05-20",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-003",
+                                    "name": "CompositeThickness",
+                                    "value": 3.5,
+                                    "unit": "mm",
+                                    "limit": {
+                                        "operator": "greater_or_equal",
+                                        "value": 3.0,
+                                        "unit": "mm"
+                                    },
+                                    "evaluation": "pass"
+                                },
+                                {
+                                    "id": "PARAM-004",
+                                    "name": "TotalThickness",
+                                    "value": 3.7,
+                                    "unit": "mm",
+                                    "evaluation": "not_evaluated"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-004",
+                            "name": "WaterTightness",
+                            "standard": "DWA-A 143-3",
+                            "testDate": "2024-05-21",
+                            "conditions": [
+                                {
+                                    "name": "TestDuration",
+                                    "value": 30,
+                                    "unit": "min"
+                                },
+                                {
+                                    "name": "TestPressure",
+                                    "value": 0.5,
+                                    "unit": "bar"
+                                }
+                            ],
+                            "parameters": [
+                                {
+                                    "id": "PARAM-005",
+                                    "name": "WaterTightnessResult",
+                                    "value": "tight",
+                                    "limit": {
+                                        "operator": "one_of",
+                                        "allowedValues": [
+                                            "tight"
+                                        ]
+                                    },
+                                    "evaluation": "pass"
+                                },
+                                {
+                                    "id": "PARAM-006",
+                                    "name": "LeakageRate",
+                                    "value": 0.0,
+                                    "unit": "L/m2",
+                                    "limit": {
+                                        "operator": "less_or_equal",
+                                        "value": 0.0,
+                                        "unit": "L/m2"
+                                    },
+                                    "evaluation": "pass"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-005",
+                            "name": "ThermalAnalysis",
+                            "standard": "DIN EN ISO 11357-2",
+                            "testDate": "2024-05-21",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-007",
+                                    "name": "TG1",
+                                    "value": 85.5,
+                                    "unit": "Cel",
+                                    "evaluation": "not_evaluated"
+                                },
+                                {
+                                    "id": "PARAM-008",
+                                    "name": "TG2",
+                                    "value": 88.0,
+                                    "unit": "Cel",
+                                    "evaluation": "not_evaluated"
+                                },
+                                {
+                                    "id": "PARAM-009",
+                                    "name": "DeltaTG",
+                                    "value": 2.5,
+                                    "unit": "K",
+                                    "limit": {
+                                        "operator": "less_or_equal",
+                                        "value": 5.0,
+                                        "unit": "K"
+                                    },
+                                    "evaluation": "pass"
+                                },
+                                {
+                                    "id": "PARAM-010",
+                                    "name": "EnthalpyValue",
+                                    "value": 12.4,
+                                    "unit": "J/g",
+                                    "evaluation": "not_evaluated"
+                                },
+                                {
+                                    "id": "PARAM-011",
+                                    "name": "ReactionType",
+                                    "value": "exotherm",
+                                    "limit": {
+                                        "operator": "one_of",
+                                        "allowedValues": [
+                                            "exotherm",
+                                            "endotherm"
+                                        ]
+                                    },
+                                    "evaluation": "not_evaluated"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-006",
+                            "name": "LongTermReduction",
+                            "standard": "Internal",
+                            "testDate": "2024-05-25",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-012",
+                                    "name": "LongTermReductionPercent",
+                                    "value": 65.0,
+                                    "unit": "%",
+                                    "limit": {
+                                        "operator": "greater_or_equal",
+                                        "value": 50.0,
+                                        "unit": "%"
+                                    },
+                                    "evaluation": "pass"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-007",
+                            "name": "CreepTendency",
+                            "standard": "DIN EN ISO 11296-4",
+                            "testDate": "2024-05-22",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-013",
+                                    "name": "CreepTendency",
+                                    "value": 2.1,
+                                    "unit": "%",
+                                    "evaluation": "pass"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-008",
+                            "name": "CircumferentialModulus",
+                            "standard": "DIN EN ISO 11296-4",
+                            "testDate": "2024-05-22",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-014",
+                                    "name": "CircumferentialModulus",
+                                    "value": 11000.0,
+                                    "unit": "MPa",
+                                    "evaluation": "pass"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-009",
+                            "name": "InitialRingStiffness",
+                            "standard": "DIN EN ISO 11296-4",
+                            "testDate": "2024-05-22",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-015",
+                                    "name": "InitialRingStiffness",
+                                    "value": 25000.0,
+                                    "unit": "Pa",
+                                    "evaluation": "pass"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-010",
+                            "name": "Density",
+                            "standard": "DIN EN ISO 1183-1",
+                            "testDate": "2024-05-23",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-016",
+                                    "name": "Density",
+                                    "value": 1.5,
+                                    "unit": "g/cm3",
+                                    "evaluation": "not_evaluated"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-011",
+                            "name": "ResidualStyrene",
+                            "standard": "DIN 16866",
+                            "testDate": "2024-05-23",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-017",
+                                    "name": "SampleWeight",
+                                    "value": 50.0,
+                                    "unit": "mg",
+                                    "evaluation": "not_evaluated"
+                                },
+                                {
+                                    "id": "PARAM-018",
+                                    "name": "StyreneContentWeight",
+                                    "value": 1000.0,
+                                    "unit": "mg/kg",
+                                    "evaluation": "not_evaluated"
+                                },
+                                {
+                                    "id": "PARAM-019",
+                                    "name": "StyreneContentPercent",
+                                    "value": 0.1,
+                                    "unit": "%",
+                                    "evaluation": "not_evaluated"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-012",
+                            "name": "Calcination",
+                            "standard": "DIN EN ISO 1172",
+                            "testDate": "2024-05-24",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-020",
+                                    "name": "ResinContent",
+                                    "value": 40.0,
+                                    "unit": "%",
+                                    "evaluation": "not_evaluated"
+                                },
+                                {
+                                    "id": "PARAM-021",
+                                    "name": "GlassContent",
+                                    "value": 50.0,
+                                    "unit": "%",
+                                    "evaluation": "not_evaluated"
+                                },
+                                {
+                                    "id": "PARAM-022",
+                                    "name": "AggregateContent",
+                                    "value": 10.0,
+                                    "unit": "%",
+                                    "evaluation": "not_evaluated"
+                                },
+                                {
+                                    "id": "PARAM-023",
+                                    "name": "TotalResidue",
+                                    "value": 60.0,
+                                    "unit": "%",
+                                    "evaluation": "not_evaluated"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-013",
+                            "name": "SpectralAnalysis",
+                            "standard": "Internal",
+                            "testDate": "2024-05-24",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-024",
+                                    "name": "IdentifiedResinType",
+                                    "value": "UP",
+                                    "evaluation": "not_evaluated"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "TEST-014",
+                            "name": "DynamicMechanicalAnalysis",
+                            "standard": "DIN EN ISO 6721",
+                            "testDate": "2024-05-25",
+                            "parameters": [
+                                {
+                                    "id": "PARAM-025",
+                                    "name": "StorageModulus",
+                                    "value": 8000.0,
+                                    "unit": "MPa",
+                                    "evaluation": "not_evaluated"
+                                }
+                            ]
+                        }
+                    ],
+                    "documents": [
+                        {
+                            "pathOrUrl": "extraction_photo.jpg",
+                            "name": "Extraction Photo"
+                        }
+                    ]
+                }
+            ],
+            "finalResult": {
+                "overallEvaluation": "pass",
+                "testSummaries": [
+                    {
+                        "name": "FlexuralModulus",
+                        "evaluation": "pass",
+                        "documents": [
+                            {
+                                "pathOrUrl": "summary_flexural_modulus.pdf"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "FlexuralStrength",
+                        "evaluation": "pass"
+                    },
+                    {
+                        "name": "WallThickness",
+                        "evaluation": "pass"
+                    },
+                    {
+                        "name": "WaterTightness",
+                        "evaluation": "pass"
+                    },
+                    {
+                        "name": "ThermalAnalysis",
+                        "evaluation": "pass"
+                    },
+                    {
+                        "name": "LongTermReduction",
+                        "evaluation": "pass"
+                    },
+                    {
+                        "name": "CreepTendency",
+                        "evaluation": "pass"
+                    },
+                    {
+                        "name": "CircumferentialModulus",
+                        "evaluation": "pass"
+                    },
+                    {
+                        "name": "InitialRingStiffness",
+                        "evaluation": "pass"
+                    },
+                    {
+                        "name": "Density",
+                        "evaluation": "not_evaluated"
+                    },
+                    {
+                        "name": "ResidualStyrene",
+                        "evaluation": "not_evaluated"
+                    },
+                    {
+                        "name": "Calcination",
+                        "evaluation": "not_evaluated"
+                    },
+                    {
+                        "name": "SpectralAnalysis",
+                        "evaluation": "not_evaluated"
+                    },
+                    {
+                        "name": "DynamicMechanicalAnalysis",
+                        "evaluation": "not_evaluated"
+                    }
+                ]
+            },
+            "documents": [
+                {
+                    "pathOrUrl": "00001X1.pdf",
+                    "name": "Full Procedure Report"
+                }
+            ]
+        }
+    ]
+}

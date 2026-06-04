@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<IsyLab version="1.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/LarsDrohne/IsyLab/v1.0/schemas/isylab.schema.xsd">
+    <Header>
+        <ExportSoftware>ExampleLabSoftware Pro V2.5.1</ExportSoftware>
+        <GenerationTime>2024-10-26T14:32:00Z</GenerationTime>
+    </Header>
+    <Procedures>
+        <Procedure mateId="00001X1">
+            <ProcedureData>
+                <Laboratory>Test Lab</Laboratory>
+                <Client>Test Company GmbH</Client>
+                <ReportNumber>REP-2024-001</ReportNumber>
+            </ProcedureData>
+            <Specimens>
+                <Specimen id="SPEC-01">
+                    <ExtractionDate>2024-05-14</ExtractionDate>
+                    <ExtractionTime>13:30:00Z</ExtractionTime>
+                    <ExtractionLocation>
+                        <Type>Manhole</Type>
+                        <Name>S1</Name>
+                    </ExtractionLocation>
+                    <ExtractionDistance>
+                        <NumericValue>12.5</NumericValue>
+                        <Unit>m</Unit>
+                    </ExtractionDistance>
+                    <ExtractionClockPosition>12:00</ExtractionClockPosition>
+                    <SampleOrientation>longitudinal</SampleOrientation>
+                    <Tests>
+                        <Test id="TEST-001" name="FlexuralModulus">
+                            <Standard>DIN EN ISO 11296-4</Standard>
+                            <TestDate>2024-05-20</TestDate>
+                            <TestTime>09:15:00Z</TestTime>
+                            <Parameters>
+                                <Parameter id="PARAM-001" name="FlexuralModulus">
+                                    <NumericValue>12500.0</NumericValue>
+                                    <Unit>MPa</Unit>
+                                    <Limit>
+                                        <Operator>greater_or_equal</Operator>
+                                        <NumericValue>10000.0
+                                        </NumericValue>
+                                        <Unit>MPa</Unit>
+                                    </Limit>
+                                    <Evaluation>pass</Evaluation>
+                                    <Documents>
+                                        <Document>
+                                            <PathOrUrl>param_001_details.csv</PathOrUrl>
+                                            <Name>Raw Data</Name>
+                                        </Document>
+                                    </Documents>
+                                </Parameter>
+                            </Parameters>
+                            <Documents>
+                                <Document>
+                                    <PathOrUrl>test_001_curve.pdf</PathOrUrl>
+                                </Document>
+                            </Documents>
+                        </Test>
+                        <Test id="TEST-002" name="FlexuralStrength">
+                            <Standard>DIN EN ISO 11296-4</Standard>
+                            <TestDate>2024-05-20</TestDate>
+                            <TestTime>10:00:00Z</TestTime>
+                            <Parameters>
+                                <Parameter id="PARAM-002" name="FlexuralStrength">
+                                    <NumericValue>300.5</NumericValue>
+                                    <Unit>MPa</Unit>
+                                    <Limit>
+                                        <Operator>greater_or_equal</Operator>
+                                        <NumericValue>250.0
+                                        </NumericValue>
+                                        <Unit>MPa</Unit>
+                                    </Limit>
+                                    <Evaluation>pass</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                        <Test id="TEST-003" name="WallThickness">
+                            <Standard>DIN EN ISO 11296-4</Standard>
+                            <TestDate>2024-05-20</TestDate>
+                            <Parameters>
+                                <Parameter id="PARAM-003" name="CompositeThickness">
+                                    <NumericValue>3.5</NumericValue>
+                                    <Unit>mm</Unit>
+                                    <Limit>
+                                        <Operator>greater_or_equal</Operator>
+                                        <NumericValue>3.0
+                                        </NumericValue>
+                                        <Unit>mm</Unit>
+                                    </Limit>
+                                    <Evaluation>pass</Evaluation>
+                                </Parameter>
+                                <Parameter id="PARAM-004" name="TotalThickness">
+                                    <NumericValue>3.7</NumericValue>
+                                    <Unit>mm</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                        <Test id="TEST-004" name="WaterTightness">
+                            <Standard>DWA-A 143-3</Standard>
+                            <TestDate>2024-05-21</TestDate>
+                            <Conditions>
+                                <Condition name="TestDuration">
+                                    <NumericValue>30</NumericValue>
+                                    <Unit>min</Unit>
+                                </Condition>
+                                <Condition name="TestPressure">
+                                    <NumericValue>0.5</NumericValue>
+                                    <Unit>bar</Unit>
+                                </Condition>
+                            </Conditions>
+                            <Parameters>
+                                <Parameter id="PARAM-005" name="WaterTightnessResult">
+                                    <TextValue>tight</TextValue>
+                                    <Limit>
+                                        <Operator>one_of</Operator>
+                                        <AllowedValues>
+                                            <TextAllowedValue>tight</TextAllowedValue>
+                                        </AllowedValues>
+                                    </Limit>
+                                    <Evaluation>pass</Evaluation>
+                                </Parameter>
+                                <Parameter id="PARAM-006" name="LeakageRate">
+                                    <NumericValue>0.0</NumericValue>
+                                    <Unit>L/m2</Unit>
+                                    <Limit>
+                                        <Operator>less_or_equal</Operator>
+                                        <NumericValue>0.0
+                                        </NumericValue>
+                                        <Unit>L/m2</Unit>
+                                    </Limit>
+                                    <Evaluation>pass</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                        <Test id="TEST-005" name="ThermalAnalysis">
+                            <Standard>DIN EN ISO 11357-2</Standard>
+                            <TestDate>2024-05-21</TestDate>
+                            <Parameters>
+                                <Parameter id="PARAM-007" name="TG1">
+                                    <NumericValue>85.5</NumericValue>
+                                    <Unit>Cel</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                                <Parameter id="PARAM-008" name="TG2">
+                                    <NumericValue>88.0</NumericValue>
+                                    <Unit>Cel</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                                <Parameter id="PARAM-009" name="DeltaTG">
+                                    <NumericValue>2.5</NumericValue>
+                                    <Unit>K</Unit>
+                                    <Limit>
+                                        <Operator>less_or_equal</Operator>
+                                        <NumericValue>5.0
+                                        </NumericValue>
+                                        <Unit>K</Unit>
+                                    </Limit>
+                                    <Evaluation>pass</Evaluation>
+                                </Parameter>
+                                <Parameter id="PARAM-010" name="EnthalpyValue">
+                                    <NumericValue>12.4</NumericValue>
+                                    <Unit>J/g</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                                <Parameter id="PARAM-011" name="ReactionType">
+                                    <TextValue>exotherm</TextValue>
+                                    <Limit>
+                                        <Operator>one_of</Operator>
+                                        <AllowedValues>
+                                            <TextAllowedValue>exotherm</TextAllowedValue>
+                                            <TextAllowedValue>endotherm</TextAllowedValue>
+                                        </AllowedValues>
+                                    </Limit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                        <Test id="TEST-006" name="LongTermReduction">
+                            <Standard>Internal</Standard>
+                            <TestDate>2024-05-25</TestDate>
+                            <Parameters>
+                                <Parameter id="PARAM-012" name="LongTermReductionPercent">
+                                    <NumericValue>65.0</NumericValue>
+                                    <Unit>%</Unit>
+                                    <Limit>
+                                        <Operator>greater_or_equal</Operator>
+                                        <NumericValue>50.0
+                                        </NumericValue>
+                                        <Unit>%</Unit>
+                                    </Limit>
+                                    <Evaluation>pass</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                        <Test id="TEST-007" name="CreepTendency">
+                            <Standard>DIN EN ISO 11296-4</Standard>
+                            <TestDate>2024-05-22</TestDate>
+                            <Parameters>
+                                <Parameter id="PARAM-013" name="CreepTendency">
+                                    <NumericValue>2.1</NumericValue>
+                                    <Unit>%</Unit>
+                                    <Evaluation>pass</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                        <Test id="TEST-008" name="CircumferentialModulus">
+                            <Standard>DIN EN ISO 11296-4</Standard>
+                            <TestDate>2024-05-22</TestDate>
+                            <Parameters>
+                                <Parameter id="PARAM-014" name="CircumferentialModulus">
+                                    <NumericValue>11000.0</NumericValue>
+                                    <Unit>MPa</Unit>
+                                    <Evaluation>pass</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                        <Test id="TEST-009" name="InitialRingStiffness">
+                            <Standard>DIN EN ISO 11296-4</Standard>
+                            <TestDate>2024-05-22</TestDate>
+                            <Parameters>
+                                <Parameter id="PARAM-015" name="InitialRingStiffness">
+                                    <NumericValue>25000.0</NumericValue>
+                                    <Unit>Pa</Unit>
+                                    <Evaluation>pass</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                        <Test id="TEST-010" name="Density">
+                            <Standard>DIN EN ISO 1183-1</Standard>
+                            <TestDate>2024-05-23</TestDate>
+                            <Parameters>
+                                <Parameter id="PARAM-016" name="Density">
+                                    <NumericValue>1.5</NumericValue>
+                                    <Unit>g/cm3</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                        <Test id="TEST-011" name="ResidualStyrene">
+                            <Standard>DIN 16866</Standard>
+                            <TestDate>2024-05-23</TestDate>
+                            <Parameters>
+                                <Parameter id="PARAM-017" name="SampleWeight">
+                                    <NumericValue>50.0</NumericValue>
+                                    <Unit>mg</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                                <Parameter id="PARAM-018" name="StyreneContentWeight">
+                                    <NumericValue>1000.0</NumericValue>
+                                    <Unit>mg/kg</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                                <Parameter id="PARAM-019" name="StyreneContentPercent">
+                                    <NumericValue>0.1</NumericValue>
+                                    <Unit>%</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                        <Test id="TEST-012" name="Calcination">
+                            <Standard>DIN EN ISO 1172</Standard>
+                            <TestDate>2024-05-24</TestDate>
+                            <Parameters>
+                                <Parameter id="PARAM-020" name="ResinContent">
+                                    <NumericValue>40.0</NumericValue>
+                                    <Unit>%</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                                <Parameter id="PARAM-021" name="GlassContent">
+                                    <NumericValue>50.0</NumericValue>
+                                    <Unit>%</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                                <Parameter id="PARAM-022" name="AggregateContent">
+                                    <NumericValue>10.0</NumericValue>
+                                    <Unit>%</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                                <Parameter id="PARAM-023" name="TotalResidue">
+                                    <NumericValue>60.0</NumericValue>
+                                    <Unit>%</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                        <Test id="TEST-013" name="SpectralAnalysis">
+                            <Standard>Internal</Standard>
+                            <TestDate>2024-05-24</TestDate>
+                            <Parameters>
+                                <Parameter id="PARAM-024" name="IdentifiedResinType">
+                                    <TextValue>UP</TextValue>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                        <Test id="TEST-014" name="DynamicMechanicalAnalysis">
+                            <Standard>DIN EN ISO 6721</Standard>
+                            <TestDate>2024-05-25</TestDate>
+                            <Parameters>
+                                <Parameter id="PARAM-025" name="StorageModulus">
+                                    <NumericValue>8000.0</NumericValue>
+                                    <Unit>MPa</Unit>
+                                    <Evaluation>not_evaluated</Evaluation>
+                                </Parameter>
+                            </Parameters>
+                        </Test>
+                    </Tests>
+                    <Documents>
+                        <Document>
+                            <PathOrUrl>extraction_photo.jpg</PathOrUrl>
+                            <Name>Extraction Photo</Name>
+                        </Document>
+                    </Documents>
+                </Specimen>
+            </Specimens>
+            <FinalResult>
+                <OverallEvaluation>pass</OverallEvaluation>
+                <TestSummaries>
+                    <TestSummary name="FlexuralModulus">
+                        <Evaluation>pass</Evaluation>
+                        <Documents>
+                            <Document>
+                                <PathOrUrl>summary_flexural_modulus.pdf</PathOrUrl>
+                            </Document>
+                        </Documents>
+                    </TestSummary>
+                    <TestSummary name="FlexuralStrength">
+                        <Evaluation>pass</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="WallThickness">
+                        <Evaluation>pass</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="WaterTightness">
+                        <Evaluation>pass</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="ThermalAnalysis">
+                        <Evaluation>pass</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="LongTermReduction">
+                        <Evaluation>pass</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="CreepTendency">
+                        <Evaluation>pass</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="CircumferentialModulus">
+                        <Evaluation>pass</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="InitialRingStiffness">
+                        <Evaluation>pass</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="Density">
+                        <Evaluation>not_evaluated</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="ResidualStyrene">
+                        <Evaluation>not_evaluated</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="Calcination">
+                        <Evaluation>not_evaluated</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="SpectralAnalysis">
+                        <Evaluation>not_evaluated</Evaluation>
+                    </TestSummary>
+                    <TestSummary name="DynamicMechanicalAnalysis">
+                        <Evaluation>not_evaluated</Evaluation>
+                    </TestSummary>
+                </TestSummaries>
+            </FinalResult>
+            <Documents>
+                <Document>
+                    <PathOrUrl>00001X1.pdf</PathOrUrl>
+                    <Name>Full Procedure Report</Name>
+                </Document>
+            </Documents>
+        </Procedure>
+    </Procedures>
+</IsyLab>

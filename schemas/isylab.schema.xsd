@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    elementFormDefault="qualified"
+    attributeFormDefault="unqualified"
+    version="1.0">
+
+    <xs:annotation>
+        <xs:documentation> IsyLab Exchange Format 1.0 XML Schema. This schema validates the
+            structural XML representation of final CIPP laboratory result exchange data. The schema
+            uses a strict ISO 8601 UTC profile for date-time and time values. Quantitative units
+            must use UCUM unit codes. </xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="IsyLab" type="IsyLabType" />
+
+    <xs:complexType name="IsyLabType">
+        <xs:sequence>
+            <xs:element name="Header" type="HeaderType" />
+            <xs:element name="Procedures" type="ProceduresType" />
+            <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute name="version" type="VersionType" use="required" />
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="HeaderType">
+        <xs:sequence>
+            <xs:element name="ExportSoftware" type="NonEmptyStringType" />
+            <xs:element name="GenerationTime" type="UtcDateTimeType" />
+            <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="ProceduresType">
+        <xs:sequence>
+            <xs:element name="Procedure" type="ProcedureType" minOccurs="1" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="ProcedureType">
+        <xs:sequence>
+            <xs:element name="ProcedureData" type="ProcedureDataType" minOccurs="0" />
+            <xs:element name="Specimens" type="SpecimensType" minOccurs="0" />
+            <xs:element name="FinalResult" type="FinalResultType" />
+            <xs:element name="Documents" type="DocumentsType" minOccurs="0" />
+            <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute name="mateId" type="MateIdType" use="required" />
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="ProcedureDataType">
+        <xs:sequence>
+            <xs:element name="Laboratory" type="NonEmptyStringType" minOccurs="0" />
+            <xs:element name="Client" type="NonEmptyStringType" minOccurs="0" />
+            <xs:element name="ReportNumber" type="NonEmptyStringType" minOccurs="0" />
+            <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="SpecimensType">
+        <xs:sequence>
+            <xs:element name="Specimen" type="SpecimenType" minOccurs="1" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="SpecimenType">
+        <xs:sequence>
+            <xs:element name="ExtractionDate" type="IsoDateType" />
+            <xs:element name="ExtractionTime" type="UtcTimeType" minOccurs="0" />
+            <xs:element name="ExtractionLocation" type="ExtractionLocationType" />
+            <xs:element name="ExtractionDistance" type="ExtractionDistanceType" minOccurs="0" />
+            <xs:element name="ExtractionClockPosition" type="ExtractionClockPositionType"
+                minOccurs="0" />
+            <xs:element name="SampleOrientation" type="SampleOrientationType" minOccurs="0" />
+            <xs:element name="Tests" type="TestsType" minOccurs="0" />
+            <xs:element name="Documents" type="DocumentsType" minOccurs="0" />
+            <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute name="id" type="IdentifierType" use="required" />
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="ExtractionLocationType">
+        <xs:sequence>
+            <xs:element name="Type" type="ExtractionLocationKindType" />
+            <xs:element name="Name" type="NonEmptyStringType" />
+            <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="ExtractionDistanceType">
+        <xs:sequence>
+            <xs:element name="NumericValue" type="DecimalLexicalType" />
+            <xs:element name="Unit" type="UcumUnitCodeType" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="TestsType">
+        <xs:sequence>
+            <xs:element name="Test" type="TestType" minOccurs="1" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="TestType">
+        <xs:sequence>
+            <xs:element name="Standard" type="NonEmptyStringType" />
+            <xs:element name="TestDate" type="IsoDateType" />
+            <xs:element name="TestTime" type="UtcTimeType" minOccurs="0" />
+            <xs:element name="Conditions" type="ConditionsType" minOccurs="0" />
+            <xs:element name="Parameters" type="ParametersType" />
+            <xs:element name="Documents" type="DocumentsType" minOccurs="0" />
+            <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute name="id" type="IdentifierType" use="required" />
+        <xs:attribute name="name" type="IdentifierType" use="required" />
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="ConditionsType">
+        <xs:sequence>
+            <xs:element name="Condition" type="ConditionType" minOccurs="1" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="ConditionType">
+        <xs:sequence>
+            <xs:element name="NumericValue" type="DecimalLexicalType" />
+            <xs:element name="Unit" type="UcumUnitCodeType" />
+            <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute name="name" type="IdentifierType" use="required" />
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="ParametersType">
+        <xs:sequence>
+            <xs:element name="Parameter" type="ParameterType" minOccurs="1" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="ParameterType">
+        <xs:sequence>
+            <xs:choice>
+                <xs:sequence>
+                    <xs:element name="NumericValue" type="DecimalLexicalType" />
+                    <xs:element name="Unit" type="UcumUnitCodeType" />
+                </xs:sequence>
+                <xs:element name="TextValue" type="NonEmptyStringType" />
+            </xs:choice>
+            <xs:element name="Limit" type="LimitType" minOccurs="0" />
+            <xs:element name="Evaluation" type="EvaluationType" />
+            <xs:element name="Documents" type="DocumentsType" minOccurs="0" />
+            <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute name="id" type="IdentifierType" use="required" />
+        <xs:attribute name="name" type="IdentifierType" use="required" />
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="LimitType">
+        <xs:sequence>
+            <xs:element name="Operator" type="LimitOperatorType" />
+            <xs:choice>
+                <!-- Single numeric value branch -->
+                <xs:sequence>
+                    <xs:element name="NumericValue" type="DecimalLexicalType" />
+                    <xs:element name="Unit" type="UcumUnitCodeType" />
+                </xs:sequence>
+                <!-- Numeric range branch -->
+                <xs:sequence>
+                    <xs:element name="MinNumericValue" type="DecimalLexicalType" />
+                    <xs:element name="MaxNumericValue" type="DecimalLexicalType" />
+                    <xs:element name="Unit" type="UcumUnitCodeType" />
+                </xs:sequence>
+                <!-- One-of allowed values branch -->
+                <xs:sequence>
+                    <xs:element name="AllowedValues" type="AllowedValuesType" />
+                    <xs:element name="Unit" type="UcumUnitCodeType" minOccurs="0" />
+                </xs:sequence>
+            </xs:choice>
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="AllowedValuesType">
+        <!-- Replaced outer repetition bounds with inner bounds to prevent mixed-type arrays -->
+        <xs:choice>
+            <xs:element name="NumericAllowedValue" type="DecimalLexicalType" minOccurs="1"
+                maxOccurs="unbounded" />
+            <xs:element name="TextAllowedValue" type="NonEmptyStringType" minOccurs="1"
+                maxOccurs="unbounded" />
+        </xs:choice>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="FinalResultType">
+        <xs:sequence>
+            <xs:element name="OverallEvaluation" type="EvaluationType" />
+            <xs:element name="TestSummaries" type="TestSummariesType" minOccurs="0" />
+            <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="TestSummariesType">
+        <xs:sequence>
+            <xs:element name="TestSummary" type="TestSummaryType" minOccurs="1"
+                maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="TestSummaryType">
+        <xs:sequence>
+            <xs:element name="Evaluation" type="EvaluationType" />
+            <xs:element name="Documents" type="DocumentsType" minOccurs="0" />
+            <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute name="name" type="IdentifierType" use="required" />
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="DocumentsType">
+        <xs:sequence>
+            <xs:element name="Document" type="DocumentType" minOccurs="1" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:complexType name="DocumentType">
+        <xs:sequence>
+            <xs:element name="PathOrUrl" type="NonEmptyStringType" />
+            <xs:element name="Name" type="NonEmptyStringType" minOccurs="0" />
+            <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+
+    <xs:simpleType name="VersionType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="1\.[0-9]+" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="NonEmptyStringType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1" />
+            <xs:whiteSpace value="collapse" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="IdentifierType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1" />
+            <xs:maxLength value="128" />
+            <xs:pattern value="[A-Za-z0-9]([A-Za-z0-9_.:\- ]*[A-Za-z0-9_.:\-])?" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MateIdType">
+        <xs:restriction base="xs:string">
+            <xs:length value="7" />
+            <xs:pattern value="[A-Za-z0-9]{7}" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="IsoDateType">
+        <xs:restriction base="xs:date">
+            <xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="UtcTimeType">
+        <xs:restriction base="xs:time">
+            <xs:pattern value="[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?Z" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="UtcDateTimeType">
+        <xs:restriction base="xs:dateTime">
+            <xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?Z" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ExtractionClockPositionType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(0[1-9]|1[0-2]):[0-5][0-9]" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="SampleOrientationType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="longitudinal" />
+            <xs:enumeration value="circumferential" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ExtractionLocationKindType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Section" />
+            <xs:enumeration value="Manhole" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="EvaluationType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="pass" />
+            <xs:enumeration value="fail" />
+            <xs:enumeration value="not_evaluated" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="LimitOperatorType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="greater_than" />
+            <xs:enumeration value="greater_or_equal" />
+            <xs:enumeration value="less_than" />
+            <xs:enumeration value="less_or_equal" />
+            <xs:enumeration value="equal" />
+            <xs:enumeration value="not_equal" />
+            <xs:enumeration value="between" />
+            <xs:enumeration value="outside" />
+            <xs:enumeration value="one_of" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DecimalLexicalType">
+        <xs:restriction base="xs:decimal" />
+    </xs:simpleType>
+
+    <xs:simpleType name="UcumUnitCodeType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1" />
+            <xs:maxLength value="64" />
+            <xs:pattern value="[&#x21;-&#x7E;]+" />
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>

@@ -1,0 +1,551 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/LarsDrohne/IsyLab/v1.0/schemas/isylab.schema.json",
+    "title": "IsyLab Exchange Format 1.0",
+    "description": "JSON Schema for the IsyLab Exchange Format 1.0.",
+    "type": "object",
+    "required": [
+        "type",
+        "version",
+        "header",
+        "procedures"
+    ],
+    "properties": {
+        "$schema": {
+            "type": "string"
+        },
+        "type": {
+            "type": "string",
+            "const": "IsyLab"
+        },
+        "version": {
+            "type": "string",
+            "pattern": "^1\\.[0-9]+$"
+        },
+        "header": {
+            "$ref": "#/$defs/header"
+        },
+        "procedures": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "$ref": "#/$defs/procedure"
+            }
+        }
+    },
+    "$defs": {
+        "header": {
+            "type": "object",
+            "required": [
+                "exportSoftware",
+                "generationTime"
+            ],
+            "properties": {
+                "exportSoftware": {
+                    "$ref": "#/$defs/nonEmptyString"
+                },
+                "generationTime": {
+                    "$ref": "#/$defs/utcDateTime"
+                }
+            }
+        },
+        "procedure": {
+            "type": "object",
+            "required": [
+                "mateId",
+                "finalResult"
+            ],
+            "properties": {
+                "mateId": {
+                    "$ref": "#/$defs/mateId"
+                },
+                "procedureData": {
+                    "$ref": "#/$defs/procedureData"
+                },
+                "specimens": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/specimen"
+                    }
+                },
+                "finalResult": {
+                    "$ref": "#/$defs/finalResult"
+                },
+                "documents": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/document"
+                    }
+                }
+            }
+        },
+        "procedureData": {
+            "type": "object",
+            "properties": {
+                "laboratory": {
+                    "$ref": "#/$defs/nonEmptyString"
+                },
+                "client": {
+                    "$ref": "#/$defs/nonEmptyString"
+                },
+                "reportNumber": {
+                    "$ref": "#/$defs/nonEmptyString"
+                }
+            }
+        },
+        "specimen": {
+            "type": "object",
+            "required": [
+                "id",
+                "extractionDate",
+                "extractionLocation"
+            ],
+            "properties": {
+                "id": {
+                    "$ref": "#/$defs/identifier"
+                },
+                "extractionDate": {
+                    "$ref": "#/$defs/isoDate"
+                },
+                "extractionTime": {
+                    "$ref": "#/$defs/utcTime"
+                },
+                "extractionLocation": {
+                    "$ref": "#/$defs/extractionLocation"
+                },
+                "extractionDistance": {
+                    "$ref": "#/$defs/extractionDistance"
+                },
+                "extractionClockPosition": {
+                    "$ref": "#/$defs/extractionClockPosition"
+                },
+                "sampleOrientation": {
+                    "$ref": "#/$defs/sampleOrientation"
+                },
+                "tests": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/test"
+                    }
+                },
+                "documents": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/document"
+                    }
+                }
+            }
+        },
+        "extractionLocation": {
+            "type": "object",
+            "required": [
+                "type",
+                "name"
+            ],
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "Section",
+                        "Manhole"
+                    ]
+                },
+                "name": {
+                    "$ref": "#/$defs/nonEmptyString"
+                }
+            }
+        },
+        "extractionDistance": {
+            "type": "object",
+            "required": [
+                "value",
+                "unit"
+            ],
+            "properties": {
+                "value": {
+                    "type": "number"
+                },
+                "unit": {
+                    "$ref": "#/$defs/ucumUnitCode"
+                }
+            }
+        },
+        "test": {
+            "type": "object",
+            "required": [
+                "id",
+                "name",
+                "standard",
+                "testDate",
+                "parameters"
+            ],
+            "properties": {
+                "id": {
+                    "$ref": "#/$defs/identifier"
+                },
+                "name": {
+                    "$ref": "#/$defs/identifier"
+                },
+                "standard": {
+                    "$ref": "#/$defs/nonEmptyString"
+                },
+                "testDate": {
+                    "$ref": "#/$defs/isoDate"
+                },
+                "testTime": {
+                    "$ref": "#/$defs/utcTime"
+                },
+                "conditions": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/condition"
+                    }
+                },
+                "parameters": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/parameter"
+                    }
+                },
+                "documents": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/document"
+                    }
+                }
+            }
+        },
+        "condition": {
+            "type": "object",
+            "required": [
+                "name",
+                "value",
+                "unit"
+            ],
+            "properties": {
+                "name": {
+                    "$ref": "#/$defs/identifier"
+                },
+                "value": {
+                    "type": "number"
+                },
+                "unit": {
+                    "$ref": "#/$defs/ucumUnitCode"
+                }
+            }
+        },
+        "parameter": {
+            "type": "object",
+            "required": [
+                "id",
+                "name",
+                "value",
+                "evaluation"
+            ],
+            "properties": {
+                "id": {
+                    "$ref": "#/$defs/identifier"
+                },
+                "name": {
+                    "$ref": "#/$defs/identifier"
+                },
+                "value": {
+                    "$ref": "#/$defs/parameterValue"
+                },
+                "unit": {
+                    "$ref": "#/$defs/ucumUnitCode"
+                },
+                "limit": {
+                    "$ref": "#/$defs/limit"
+                },
+                "evaluation": {
+                    "$ref": "#/$defs/evaluation"
+                },
+                "documents": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/document"
+                    }
+                }
+            },
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "value": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "value"
+                        ]
+                    },
+                    "then": {
+                        "required": [
+                            "unit"
+                        ]
+                    },
+                    "else": {
+                        "not": {
+                            "required": [
+                                "unit"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "limit": {
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/singleValueLimit"
+                },
+                {
+                    "$ref": "#/$defs/rangeLimit"
+                },
+                {
+                    "$ref": "#/$defs/oneOfLimit"
+                }
+            ]
+        },
+        "singleValueLimit": {
+            "type": "object",
+            "required": [
+                "operator",
+                "value",
+                "unit"
+            ],
+            "properties": {
+                "operator": {
+                    "type": "string",
+                    "enum": [
+                        "greater_than",
+                        "greater_or_equal",
+                        "less_than",
+                        "less_or_equal",
+                        "equal",
+                        "not_equal"
+                    ]
+                },
+                "value": {
+                    "type": "number"
+                },
+                "unit": {
+                    "$ref": "#/$defs/ucumUnitCode"
+                }
+            }
+        },
+        "rangeLimit": {
+            "type": "object",
+            "required": [
+                "operator",
+                "minNumericValue",
+                "maxNumericValue",
+                "unit"
+            ],
+            "properties": {
+                "operator": {
+                    "type": "string",
+                    "enum": [
+                        "between",
+                        "outside"
+                    ]
+                },
+                "minNumericValue": {
+                    "type": "number"
+                },
+                "maxNumericValue": {
+                    "type": "number"
+                },
+                "unit": {
+                    "$ref": "#/$defs/ucumUnitCode"
+                }
+            }
+        },
+        "oneOfLimit": {
+            "type": "object",
+            "required": [
+                "operator",
+                "allowedValues"
+            ],
+            "properties": {
+                "operator": {
+                    "type": "string",
+                    "const": "one_of"
+                },
+                "allowedValues": {
+                    "type": "array",
+                    "minItems": 1,
+                    "oneOf": [
+                        {
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        {
+                            "items": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        }
+                    ]
+                },
+                "unit": {
+                    "$ref": "#/$defs/ucumUnitCode"
+                }
+            },
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "allowedValues": {
+                                "items": {
+                                    "type": "number"
+                                }
+                            }
+                        }
+                    },
+                    "then": {
+                        "required": [
+                            "unit"
+                        ]
+                    },
+                    "else": {
+                        "not": {
+                            "required": [
+                                "unit"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "finalResult": {
+            "type": "object",
+            "required": [
+                "overallEvaluation"
+            ],
+            "properties": {
+                "overallEvaluation": {
+                    "$ref": "#/$defs/evaluation"
+                },
+                "testSummaries": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/testSummary"
+                    }
+                }
+            }
+        },
+        "testSummary": {
+            "type": "object",
+            "required": [
+                "name",
+                "evaluation"
+            ],
+            "properties": {
+                "name": {
+                    "$ref": "#/$defs/identifier"
+                },
+                "evaluation": {
+                    "$ref": "#/$defs/evaluation"
+                },
+                "documents": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/document"
+                    }
+                }
+            }
+        },
+        "document": {
+            "type": "object",
+            "required": [
+                "pathOrUrl"
+            ],
+            "properties": {
+                "name": {
+                    "$ref": "#/$defs/nonEmptyString"
+                },
+                "pathOrUrl": {
+                    "$ref": "#/$defs/nonEmptyString"
+                }
+            }
+        },
+        "parameterValue": {
+            "oneOf": [
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "string",
+                    "minLength": 1
+                }
+            ]
+        },
+        "evaluation": {
+            "type": "string",
+            "enum": [
+                "pass",
+                "fail",
+                "not_evaluated"
+            ]
+        },
+        "nonEmptyString": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^.*\\S+.*$"
+        },
+        "identifier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9]([A-Za-z0-9_.:\\- ]*[A-Za-z0-9_.:\\-])?$"
+        },
+        "mateId": {
+            "type": "string",
+            "minLength": 7,
+            "maxLength": 7,
+            "pattern": "^[A-Za-z0-9]{7}$"
+        },
+        "isoDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "utcTime": {
+            "type": "string",
+            "pattern": "^[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+        },
+        "utcDateTime": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+        },
+        "extractionClockPosition": {
+            "type": "string",
+            "pattern": "^(0[1-9]|1[0-2]):[0-5][0-9]$"
+        },
+        "sampleOrientation": {
+            "type": "string",
+            "enum": [
+                "longitudinal",
+                "circumferential"
+            ]
+        },
+        "ucumUnitCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[\\x21-\\x7E]+$"
+        }
+    }
+}

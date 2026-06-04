@@ -1,0 +1,31 @@
+{
+    "$schema": "https://raw.githubusercontent.com/LarsDrohne/IsyLab/v1.0/schemas/isylab.schema.json",
+    "type": "IsyLab",
+    "version": "1.0",
+    "header": {
+        "exportSoftware": "Mate Result Importer 1.0",
+        "generationTime": "2024-10-26T14:32:00Z"
+    },
+    "procedures": [
+        {
+            "mateId": "00001X1",
+            "finalResult": {
+                "overallEvaluation": "pass",
+                "testSummaries": [
+                    {
+                        "name": "FlexuralModulus",
+                        "evaluation": "pass"
+                    },
+                    {
+                        "name": "WallThickness",
+                        "evaluation": "pass"
+                    },
+                    {
+                        "name": "WaterTightness",
+                        "evaluation": "pass"
+                    }
+                ]
+            }
+        }
+    ]
+}
